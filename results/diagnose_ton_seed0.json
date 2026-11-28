@@ -1,0 +1,43 @@
+{
+ "raw": {
+  "dim": 34,
+  "feif_auc": 0.6978754603637506,
+  "feif_s": 15.1,
+  "probe_logreg_auc": 0.9645588113419682,
+  "probe_gbdt_auc": 0.999946067758883,
+  "probe_s": 3.4
+ },
+ "roberta": {
+  "dim": 768,
+  "feif_auc": 0.741734621726881,
+  "feif_s": 231.3,
+  "probe_logreg_auc": 0.9464852243978871,
+  "probe_gbdt_auc": 0.9464134800679936,
+  "probe_s": 34.8
+ },
+ "tcn": {
+  "dim": 64,
+  "feif_auc": 0.6215126543361015,
+  "feif_s": 27.5,
+  "probe_logreg_auc": 0.9964208844268673,
+  "probe_gbdt_auc": 0.9998879393225935,
+  "probe_s": 3.4
+ },
+ "fused": {
+  "dim": 832,
+  "feif_auc": 0.7076667757894022,
+  "feif_s": 327.5,
+  "probe_logreg_auc": 0.9977125929464636,
+  "probe_gbdt_auc": 0.9999523367273025,
+  "probe_s": 50.3
+ },
+ "umap": {
+  "dim": 64,
+  "feif_auc": 0.5715284977203288,
+  "feif_s": 28.0,
+  "probe_logreg_auc": 0.9852868209489484,
+  "probe_gbdt_auc": 0.9985598927657786,
+  "probe_s": 3.1
+ },
+ "full_pipeline_val_auc": 0.6988505592203653
+}

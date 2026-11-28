@@ -1,0 +1,8 @@
+# Large data lives outside OneDrive.
+data_root: C:/acids_data
+raw_veremi: C:/acids_data/raw/veremi_ext_0709
+raw_ton: C:/acids_data/raw/ton_iot
+processed: C:/acids_data/processed
+embeddings: C:/acids_data/embeddings
+splits: C:/acids_data/splits
+results: results

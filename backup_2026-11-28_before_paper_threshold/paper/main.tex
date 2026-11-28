@@ -1,0 +1,174 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\tabcolsep}{3.2pt}
+\emergencystretch=1em
+
+\begin{document}
+
+\title{Reproducing A-CIDS and Extending It with a TabLLM Branch: A Leakage-Controlled Study on VeReMi and ToN-IoT}
+
+\author{\IEEEauthorblockN{Mustafa \c{C}a\u{g}atay \"OZDEM}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Karadeniz Technical University}\\ Trabzon, T\"urkiye \\ Student ID: 434371 \\ mustafaozdem40@gmail.com}
+\and
+\IEEEauthorblockN{Mehmet Akif ERO\u{G}LU}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Karadeniz Technical University}\\ Trabzon, T\"urkiye \\ Student ID: 434383 \\ akfergl44@gmail.com}
+\and
+\IEEEauthorblockN{Muhammet Emin F\.{I}DAN}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\ \textit{Karadeniz Technical University}\\ Trabzon, T\"urkiye \\ Student ID: 439516 \\ eminfidan2002@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+A-CIDS fuses RoBERTa text embeddings and temporal convolutional network (TCN) features, compresses them with UMAP and a variational autoencoder (VAE), and detects intrusions with a fine-grained extended isolation forest (FEIF); it reports about 99\% accuracy and AUC on VeReMi Extension and ToN-IoT. We re-implement A-CIDS under the paper's 80/20 stratified protocol with five seeds and strict leakage control (identifiers removed, every learnable step fitted on training data only, thresholds chosen on a validation part of the training split), and extend it with a third branch that serialises each record in the TabLLM style and takes an intermediate-layer embedding of a frozen FLAN-T5 encoder. Our reproduction reaches AUC $0.681\pm0.033$ (ToN-IoT) and $0.559\pm0.053$ (VeReMi), far below the reported values. A stage-wise ablation shows that the fused features are almost perfectly separable for a supervised probe (AUC $\ge0.95$), so the gap is caused by the unsupervised UMAP--FEIF back-end rather than by missing information. Adding TabLLM does not improve the pipeline significantly (paired tests over seeds), lowers ToN-IoT AUC, reduces VeReMi false positives slightly, and cannot replace the temporal TCN branch, while increasing inference cost three- to four-fold.
+\end{abstract}
+
+\begin{IEEEkeywords}
+intrusion detection, vehicular networks, reproducibility, data leakage, TabLLM, isolation forest
+\end{IEEEkeywords}
+
+\section{Introduction}
+Vehicular fog networks exchange safety-critical basic safety messages (BSMs) and IoT traffic, so misbehaviour and intrusion detection must be accurate and fast. Frimpong et al.~\cite{acids} proposed A-CIDS, which extracts textual features with RoBERTa~\cite{roberta} and temporal features with a TCN~\cite{tcn}, reduces them with UMAP~\cite{umap}, selects latent features with a VAE~\cite{vae}, and scores samples with a fine-grained extension of the extended isolation forest~\cite{iforest,eif}. It reports 99.12\%/99.11\% accuracy/AUC on VeReMi Extension~\cite{veremi} and 99.27\%/99.25\% on ToN-IoT~\cite{toniot}.
+Near-perfect results in security ML are often fragile under leakage and protocol choices~\cite{arp,kapoor}. We therefore (i)~re-implement A-CIDS with the paper's train--test protocol and explicit leakage controls; (ii)~add a TabLLM~\cite{tabllm} branch that uses intermediate-layer embeddings instead of classification; (iii)~run four branch combinations (M1--M4) on identical splits with UMAP, VAE and FEIF fixed; and (iv)~explain the gap to the reported numbers with a stage-wise ablation and a supervised probe.
+
+\section{Related Work}
+\textit{A-CIDS}~\cite{acids} combines RoBERTa, TCN, UMAP, VAE and FEIF with a probabilistic synchronous protocol between fog nodes; we reproduce the detection pipeline, not the communication protocol. \textit{RoBERTa}~\cite{roberta} is a robustly optimised BERT encoder; mean-pooled hidden states are common sentence features. \textit{TCNs}~\cite{tcn} use causal dilated convolutions with residual blocks and match recurrent models on sequence tasks. \textit{TabLLM}~\cite{tabllm} serialises table rows into text (e.g., ``The $\langle$column$\rangle$ is $\langle$value$\rangle$.'') and classifies them with the T5-based T0 model; it is a classifier, not an embedding extractor, so we use its serialisation with a frozen FLAN-T5~\cite{t5,flan} encoder and read an intermediate layer. \textit{Isolation forests}~\cite{iforest} isolate anomalies with random axis-parallel cuts; EIF~\cite{eif} uses random hyperplanes; FEIF adds a fine-grained band of width $\varepsilon$ around each hyperplane. \textit{VeReMi Extension}~\cite{veremi} and \textit{ToN-IoT}~\cite{toniot} are standard VANET and IoT benchmarks. Arp et al.~\cite{arp} and Kapoor and Narayanan~\cite{kapoor} catalogue pitfalls such as data snooping and test-set tuning that inflate reported scores.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_architecture.png}
+\vspace{-5mm}
+\caption{(a) Vehicular fog scenario: \textcircled{\scriptsize 1} vehicles broadcast BSMs to the road-side unit (RSU); \textcircled{\scriptsize 2} an attacker broadcasts a falsified position (dashed); \textcircled{\scriptsize 3} the RSU forwards the messages to the fog node running A-CIDS; \textcircled{\scriptsize 4} IoT devices send network flows. (b) Extended A-CIDS pipeline (numbers on edges: feature dimensions). The navy/teal branches form the original model (M1); the dashed sand branch is our TabLLM branch. Branch subsets define M1--M4; the framed back-end is identical in all experiments.}
+\label{fig:arch}
+\vspace{-3mm}
+\end{figure*}
+
+\section{Proposed Method}
+\subsection{Reproduced A-CIDS Pipeline (M1)}
+Fig.~\ref{fig:arch} shows the pipeline. Identifiers, IP addresses, time stamps and labels are never model inputs. \textbf{RoBERTa branch:} the categorical/textual fields of a record are written as a log line (ToN-IoT: protocol, service, connection state, DNS/SSL/HTTP/weird fields; VeReMi: the BSM's position, speed, acceleration, heading and their noise, two decimals) and encoded by frozen \texttt{roberta-base}; the 768-d mean of the last hidden states is used. \textbf{TCN branch:} rows are grouped into sequences (VeReMi: receiver--sender pair per trace; ToN-IoT: source IP) and ordered in time; a causal window of the last $K{=}10$ rows feeds a three-block TCN (kernel 3, dilations 1/2/4, 64 channels) trained \emph{without labels} on next-step prediction; the 64-d state of the current row is the feature. \textbf{Back-end:} UMAP to 64 dimensions; a VAE (latent 32, 50 epochs, batch 128, Adam $10^{-3}$) keeps the 16 latent means with the highest importance $\mathrm{Var}(\mu_i)+\overline{\sigma_i}$; FEIF (100 trees, depth 10, $\varepsilon{=}0.05$, 256 samples per tree) outputs an anomaly score. Unspecified details are our documented assumptions: FEIF is fitted on normal training rows only (fitted on all rows it inverted the scores on attack-majority ToN-IoT), and the hyperplane threshold is drawn within the range of the node's projections.
+
+\subsection{TabLLM Branch}
+Each record is serialised with the TabLLM text template, \emph{including all numerical fields} (unlike the RoBERTa text), e.g., ``The protocol is tcp. The duration is 0.0012. The source bytes is 120.'' Missing values are skipped. The text is passed through the encoder of the frozen \texttt{google/flan-t5-base} model (T5 family like TabLLM's T0, fits a 6\,GB GPU); the hidden states after encoder block~6 of~12 (before the final layer norm) are mean-pooled into a 768-d vector. No label or classification head is used, so the embedding cannot leak split information.
+
+\subsection{Fusion and Experiments}
+For each branch, features are z-scored with training statistics and divided by $\sqrt{d}$, so every branch contributes equal total variance, and the branches are concatenated sample-wise. M1 = RoBERTa+TCN (original), M2 = RoBERTa+TabLLM, M3 = TCN+TabLLM, M4 = all three (832, 1536, 832 and 1600 dimensions).
+
+\section{Experimental Setup}
+\textbf{Data.} VeReMi Extension (19 attack types, trace 0709): we sample receivers per attack file until 3{,}158{,}633 received BSMs (36.6\% attacks; label = sender is an attacker). ToN-IoT processed network data: 2{,}690{,}120 rows, all 796{,}380 normal rows plus attack rows sampled per type (70.4\% attacks). The paper's sizes (3{,}146{,}076 and 2{,}690{,}120 rows) are matched, but its class breakdowns do not match any public subset (ToN-IoT has fewer normal rows than the paper reports), a forced deviation.
+\textbf{Protocol.} As in the paper, each dataset is split 80/20, stratified, and results are averaged over five seeds (0--4); the splits are stored once and shared by M1--M4. The paper describes no validation set; we hold out 10\% of the training split (stratified) for early stopping and for the decision threshold, which maximises Macro-F1 on validation. Scalers, TCN, UMAP, VAE and FEIF are fitted on the remaining training rows only (UMAP/VAE/FEIF on a 200k-row sample for compute reasons); the test set (538{,}024 and 631{,}727 rows) is used only once for reporting.
+Table~\ref{tab:dev} summarises the protocol and all deviations. \textbf{Environment.} Python 3.11, PyTorch 2.14 (CUDA 12.6), transformers 5.22, umap-learn 0.5.12, scikit-learn 1.9; one RTX 4050 Laptop GPU (6\,GB), 16\,GB RAM (paper: TensorFlow 2.11, RTX 4090).
+
+\begin{table}[t]
+\caption{Protocol of~\cite{acids} versus our implementation}
+\label{tab:dev}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Item & Paper~\cite{acids} & This work \\
+\midrule
+Train/test & 80/20, 5 runs & 80/20 strat., seeds 0--4, shared M1--M4 \\
+Validation & not described & 10\% of train (early stop, threshold) \\
+Threshold & not described & max.\ Macro-F1 on validation \\
+FEIF fit & not described & normal training rows only \\
+Fit size & full train & 200k-row sample (UMAP, VAE, FEIF) \\
+VeReMi & 3.146M, 29.4\% att. & 3.159M, 36.6\% att. \\
+ToN-IoT & 2.690M, 24.0\% att. & 2.690M, 70.4\% att.$^\dagger$ \\
+Fusion & Eq.~7 (datasets joined) & per dataset, sample-wise \\
+Stack & TF 2.11, RTX 4090 & PyTorch 2.14, RTX 4050 \\
+\bottomrule
+\end{tabular}
+\\[1mm]{\scriptsize $^\dagger$Only 796{,}380 normal rows exist in the processed ToN-IoT network data.}
+\vspace{-3mm}
+\end{table}
+
+\begin{table}[t]
+\caption{Test results, mean over 5 seeds (AUC: $\pm$ s.d.). Paper rows from Table 2 (FEIF) and Table 7 (FPR) of~\cite{acids}.}
+\label{tab:main}
+\centering\footnotesize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+ & Model & AUC & M-F1 & P & R & F1 & FPR & ms \\
+\midrule
+\multirow{5}{*}{\rotatebox{90}{ToN-IoT}} & Paper & .993 & -- & .992 & .990 & .991 & .02 & -- \\
+ & M1 & \textbf{.681}{\scriptsize$\pm$.03} & \textbf{.697} & \textbf{.794} & .937 & \textbf{.859} & \textbf{.578} & 1.9 \\
+ & M2 & .483{\scriptsize$\pm$.02} & .613 & .755 & \textbf{.954} & .843 & .737 & 8.6 \\
+ & M3 & .555{\scriptsize$\pm$.06} & .651 & .772 & .935 & .845 & .656 & 7.0 \\
+ & M4 & .605{\scriptsize$\pm$.07} & .655 & .773 & .942 & .849 & .660 & 8.5 \\
+\midrule
+\multirow{5}{*}{\rotatebox{90}{VeReMi}} & Paper & .991 & -- & .991 & .989 & .990 & .02 & -- \\
+ & M1 & .559{\scriptsize$\pm$.05} & .556 & .440 & \textbf{.470} & \textbf{.452} & .354 & 2.0 \\
+ & M2 & .501{\scriptsize$\pm$.01} & .504 & .381 & .282 & .324 & .265 & 6.3 \\
+ & M3 & \textbf{.573}{\scriptsize$\pm$.02} & .576 & .477 & .418 & .443 & .265 & 4.5 \\
+ & M4 & .570{\scriptsize$\pm$.01} & \textbf{.579} & \textbf{.486} & .408 & .442 & \textbf{.251} & 6.3 \\
+\bottomrule
+\end{tabular}
+\\[1mm]{\scriptsize M-F1: Macro-F1; ms: inference time per sample (all branches + UMAP + VAE + FEIF, median over seeds, RTX 4050). Paper latency: 150\,ms (system level).}
+\vspace{-3mm}
+\end{table}
+
+\section{Results and Discussion}
+\textbf{Three-level comparison.} Table~\ref{tab:main} contrasts the paper, our M1 and M2--M4. Our faithful, leakage-controlled M1 reaches AUC 0.681 (ToN-IoT) and 0.559 (VeReMi) instead of about 0.99; on VeReMi it is close to chance. Results are stable across seeds on ToN-IoT and noisier on VeReMi (AUC 0.495--0.623).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_results.png}
+\vspace{-3mm}
+\caption{A-CIDS pipeline AUC and Macro-F1 (mean $\pm$ s.d., 5 seeds) for M1--M4, the AUC reported in~\cite{acids}, and a supervised probe trained on the same fused features (supplementary analysis, not part of A-CIDS).}
+\label{fig:results}
+\vspace{-3mm}
+\end{figure*}
+
+\textbf{Where is the signal lost?} Fig.~\ref{fig:stage} feeds each intermediate representation of M1 to FEIF and, for diagnosis only, to a gradient-boosting probe trained with labels (validation rows, seed~0). The probe separates the classes almost perfectly from raw features, TCN and fused features (ToN-IoT AUC $\approx$1.00, VeReMi 0.95), so the branches carry the information. FEIF reaches only 0.55--0.74 on every representation. Its premise that anomalies are few and different is violated: 70\% of ToN-IoT rows are attacks forming dense, homogeneous clusters (scanning, DoS), while normal traffic is diverse. UMAP additionally discards information on VeReMi (probe 0.953$\rightarrow$0.842). Over all runs the probe reaches AUC 0.9997--1.000 on ToN-IoT and 0.955 on VeReMi whenever the TCN is present (Fig.~\ref{fig:results}). A scikit-learn isolation forest on the same UMAP output scores 0.73 on ToN-IoT and 0.54 on VeReMi versus 0.58/0.58 for FEIF, so oblique hyperplanes help on VeReMi but not on ToN-IoT. This check also revealed an implementation issue: when hyperplanes were placed anywhere in the bounding box, 64-d trees stopped at depth $\approx$4.6; drawing the threshold within the projection range (all reported results) restored depth 10 and improved ToN-IoT AUC by about 0.04. Plausible reasons for the reported 99\% include label information in the detector or threshold, test-set tuning, or non-sample-wise fusion of the two datasets (Eq.~7 of~\cite{acids}); the paper gives no validation protocol to rule these out.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_stage_ablation.png}
+\vspace{-6mm}
+\caption{Stage ablation of M1 (validation, seed 0): unsupervised FEIF versus a supervised probe on each representation.}
+\label{fig:stage}
+\vspace{-3mm}
+\end{figure}
+
+\textbf{Effect of TabLLM.} Paired $t$-tests over the five seeds (identical splits) against M1 give: ToN-IoT AUC $-0.198$ (M2, $p{=}0.0005$), $-0.126$ (M3, $p{=}0.009$) and $-0.077$ (M4, $p{=}0.08$); VeReMi AUC $+0.014$ (M3, $p{=}0.62$) and $+0.011$ (M4, $p{=}0.62$), Macro-F1 $+0.020$/$+0.023$ ($p{\ge}0.26$). TabLLM thus gives no significant gain; it lowers FPR on VeReMi in all five seeds for M4 (mean $-0.10$, $p{=}0.11$) and makes the results more stable (s.d. 0.011 vs.\ 0.053). Replacing the TCN by TabLLM (M2) collapses VeReMi to chance and the probe from 0.955 to 0.750: VeReMi attacks are inconsistencies with a sender's previous BSMs, which a single serialised row cannot reveal.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_confusion.png}
+\vspace{-6mm}
+\caption{Row-normalised confusion matrices (test, 5 seeds summed); N: normal, A: attack.}
+\label{fig:cm}
+\vspace{-3mm}
+\end{figure}
+
+\textbf{Class imbalance and error types.} Fig.~\ref{fig:cm} shows that on attack-majority ToN-IoT the detector catches 94\% of attacks but flags 58--66\% of normal traffic; the high F1 (0.86) hides this, which is why we select thresholds and report Macro-F1. On VeReMi only 41--47\% of attacks are detected, and TabLLM shifts errors from false alarms to missed attacks.
+\textbf{Leakage and cost.} Identifiers, IPs and time stamps (which encode attack phases in ToN-IoT) are excluded, frozen encoders do not see labels, and no test data is used for tuning; the probe is reported separately and never used for model selection. TabLLM costs 4.0--6.5\,ms per record versus 1.4\,ms for RoBERTa and 0.002\,ms for the TCN, raising the per-sample latency from about 2\,ms to 4.5--8.6\,ms.
+\textbf{Limitations.} UMAP/VAE/FEIF are fitted on 200k-row samples; FLAN-T5-base replaces the larger T0; the class breakdowns differ from the paper.
+
+\section{Conclusion}
+Under the original 80/20 protocol with explicit leakage control, A-CIDS could not be reproduced: AUC is 0.68 on ToN-IoT and 0.56 on VeReMi instead of 0.99. The fused RoBERTa/TCN features are highly informative, but the unsupervised UMAP--FEIF back-end cannot exploit them. A TabLLM branch with intermediate-layer FLAN-T5 embeddings does not significantly improve detection, cannot substitute the temporal branch, and multiplies inference cost. Future work should study semi-supervised or supervised detectors on the same features, attention-based fusion, and a transparent validation protocol for reported IDS results. Code and run instructions accompany this paper.
+
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{acids} S.~A. Frimpong \emph{et al.}, ``An adaptive collaborative intrusion detection system for vehicular fog computing networks,'' \emph{Eng. Appl. Artif. Intell.}, vol.~158, Art.~no.~111563, 2025, doi: 10.1016/j.engappai.2025.111563.
+\bibitem{roberta} Y.~Liu \emph{et al.}, ``RoBERTa: A robustly optimized BERT pretraining approach,'' arXiv:1907.11692, 2019.
+\bibitem{tcn} S.~Bai, J.~Z. Kolter, and V.~Koltun, ``An empirical evaluation of generic convolutional and recurrent networks for sequence modeling,'' arXiv:1803.01271, 2018.
+\bibitem{tabllm} S.~Hegselmann \emph{et al.}, ``TabLLM: Few-shot classification of tabular data with large language models,'' in \emph{Proc. AISTATS}, PMLR 206, 2023, pp.~5549--5581.
+\bibitem{umap} L.~McInnes, J.~Healy, and J.~Melville, ``UMAP: Uniform manifold approximation and projection for dimension reduction,'' arXiv:1802.03426, 2018.
+\bibitem{vae} D.~P. Kingma and M.~Welling, ``Auto-encoding variational Bayes,'' in \emph{Proc. ICLR}, 2014.
+\bibitem{iforest} F.~T. Liu, K.~M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in \emph{Proc. IEEE ICDM}, 2008, pp.~413--422.
+\bibitem{eif} S.~Hariri, M.~C. Kind, and R.~J. Brunner, ``Extended isolation forest,'' \emph{IEEE Trans. Knowl. Data Eng.}, vol.~33, no.~4, pp.~1479--1489, 2021.
+\bibitem{veremi} J.~Kamel \emph{et al.}, ``VeReMi extension: A dataset for comparable evaluation of misbehavior detection in VANETs,'' in \emph{Proc. IEEE ICC}, 2020.
+\bibitem{toniot} N.~Moustafa, ``A new distributed architecture for evaluating AI-based security systems at the edge: Network TON\_IoT datasets,'' \emph{Sustain. Cities Soc.}, vol.~72, Art.~no.~102994, 2021.
+\bibitem{t5} C.~Raffel \emph{et al.}, ``Exploring the limits of transfer learning with a unified text-to-text transformer,'' \emph{J. Mach. Learn. Res.}, vol.~21, no.~140, 2020.
+\bibitem{flan} H.~W. Chung \emph{et al.}, ``Scaling instruction-finetuned language models,'' \emph{J. Mach. Learn. Res.}, vol.~25, no.~70, 2024.
+\bibitem{arp} D.~Arp \emph{et al.}, ``Dos and don'ts of machine learning in computer security,'' in \emph{Proc. USENIX Security}, 2022.
+\bibitem{kapoor} S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, vol.~4, no.~9, Art.~no.~100804, 2023.
+\end{thebibliography}
+
+\end{document}

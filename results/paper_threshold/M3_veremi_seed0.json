@@ -1,0 +1,100 @@
+{
+ "experiment": "M3",
+ "dataset": "veremi",
+ "seed": 0,
+ "rule": "theta = mean + 2*std of validation anomaly scores (Alg. 3 of the paper; no labels)",
+ "threshold": 0.6013689393574576,
+ "score_stats_val": {
+  "mean": 0.49231527208521686,
+  "std": 0.05452683363612036
+ },
+ "val": {
+  "accuracy": 0.6243,
+  "precision": 0.4203307785397338,
+  "recall": 0.056661228928765635,
+  "f1": 0.09986103790310988,
+  "macro_f1": 0.43123493820570313,
+  "fpr": 0.04546029737424866,
+  "flagged_share": 0.04958,
+  "confusion": {
+   "tn": 30173,
+   "fp": 1437,
+   "fn": 17348,
+   "tp": 1042
+  }
+ },
+ "test": {
+  "accuracy": 0.6265538753290583,
+  "precision": 0.42902414018081836,
+  "recall": 0.05968955724517716,
+  "f1": 0.10479862180970956,
+  "macro_f1": 0.4344318735098632,
+  "fpr": 0.04590139367600779,
+  "flagged_share": 0.05095080628182744,
+  "confusion": {
+   "tn": 382002,
+   "fp": 18378,
+   "fn": 217538,
+   "tp": 13809
+  },
+  "auc": 0.5483134986888436
+ },
+ "sensitivity_transductive": {
+  "rule": "theta = mean + 2*std of the test scores (no labels)",
+  "threshold": 0.6018286710136932,
+  "test": {
+   "accuracy": 0.626500054612198,
+   "precision": 0.42791819349180993,
+   "recall": 0.059058470609085055,
+   "f1": 0.10379221805253802,
+   "macro_f1": 0.4339421048390143,
+   "fpr": 0.04562165942354763,
+   "flagged_share": 0.050542402018593474,
+   "confusion": {
+    "tn": 382114,
+    "fp": 18266,
+    "fn": 217684,
+    "tp": 13663
+   },
+   "auc": 0.5483134986888436
+  }
+ },
+ "sensitivity_normal_val": {
+  "rule": "theta = mean + 2*std of NORMAL validation scores (uses val labels)",
+  "threshold": 0.5924387902582743,
+  "test": {
+   "accuracy": 0.6253998958410832,
+   "precision": 0.4257775287195293,
+   "recall": 0.06568488028805215,
+   "f1": 0.11381194366323769,
+   "macro_f1": 0.4381579978408098,
+   "fpr": 0.05118637294570158,
+   "flagged_share": 0.056495923080697834,
+   "confusion": {
+    "tn": 379886,
+    "fp": 20494,
+    "fn": 216151,
+    "tp": 15196
+   },
+   "auc": 0.5483134986888436
+  }
+ },
+ "macro_f1_rule_for_reference": {
+  "threshold": 0.5153769947861419,
+  "test": {
+   "accuracy": 0.6162551228616159,
+   "precision": 0.46877061985032453,
+   "recall": 0.3592914539630944,
+   "f1": 0.406793845310573,
+   "macro_f1": 0.561594842612235,
+   "fpr": 0.2352664968280134,
+   "auc": 0.5483134986888435,
+   "confusion": {
+    "tn": 306184,
+    "fp": 94196,
+    "fn": 148226,
+    "tp": 83121
+   }
+  }
+ }
+}

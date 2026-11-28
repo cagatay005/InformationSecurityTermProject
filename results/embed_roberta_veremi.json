@@ -1,0 +1,21 @@
+{
+  "model": "roberta-base",
+  "frozen": true,
+  "pooling": "mean(last_hidden_state, attention_mask)",
+  "dim": 768,
+  "dtype": "float16",
+  "max_len": 128,
+  "rows": 3158633,
+  "unique_texts": 2234579,
+  "tokens_mean": 106.674,
+  "tokens_max": 123,
+  "truncated_share": 0.0,
+  "seconds": 3278.9,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.1+cu126",
+  "nan_rows": 0,
+  "example_text": "BSM pos=(892.45,502.47) pos_noise=(5.08,4.99) spd=(-1.1,0.86) spd_noise=(0.0,-0.0) acl=(-1.25,0.98) acl_noise=(0.0,0.0) hed=(-0.79,0.61) hed_noise=(10.52,8.64)",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "written": "2026-11-08 22:05:31"
+}

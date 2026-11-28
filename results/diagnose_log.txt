@@ -1,0 +1,28 @@
+[08:49:40] == TESHIS ton seed 0: fit=200,000 (attack 0.704)  val=50,000 (attack 0.702)
+[08:50:07]   raw      dim=  34  FEIF AUC=0.617  probe LR=0.965  GBDT=1.000  (7s + 4s)
+[08:52:52]   roberta  dim= 768  FEIF AUC=0.687  probe LR=0.946  GBDT=0.946  (125s + 38s)
+[08:53:07]   tcn      dim=  64  FEIF AUC=0.534  probe LR=0.996  GBDT=1.000  (10s + 4s)
+[08:56:44]   fused    dim= 832  FEIF AUC=0.659  probe LR=0.998  GBDT=1.000  (156s + 55s)
+[08:56:55]   umap     dim=  64  FEIF AUC=0.484  probe LR=0.985  GBDT=0.999  (6s + 4s)
+[08:56:55]   tam M1 (UMAP+VAE+FEIF) dogrulama AUC=0.614
+[08:56:56] == TESHIS veremi seed 0: fit=200,000 (attack 0.367)  val=50,000 (attack 0.368)
+[08:57:03]   raw      dim=  18  FEIF AUC=0.617  probe LR=0.748  GBDT=0.919  (4s + 2s)
+[09:01:31]   roberta  dim= 768  FEIF AUC=0.527  probe LR=0.723  GBDT=0.745  (194s + 58s)
+[09:01:49]   tcn      dim=  64  FEIF AUC=0.682  probe LR=0.895  GBDT=0.955  (10s + 6s)
+[09:06:20]   fused    dim= 832  FEIF AUC=0.569  probe LR=0.921  GBDT=0.953  (206s + 59s)
+[09:06:38]   umap     dim=  64  FEIF AUC=0.565  probe LR=0.735  GBDT=0.842  (10s + 8s)
+[09:06:38]   tam M1 (UMAP+VAE+FEIF) dogrulama AUC=0.608
+[23:04:05] == TESHIS ton seed 0: fit=200,000 (attack 0.704)  val=50,000 (attack 0.702)
+[23:04:39]   raw      dim=  34  FEIF AUC=0.698  probe LR=0.965  GBDT=1.000  (15s + 3s)
+[23:09:08]   roberta  dim= 768  FEIF AUC=0.742  probe LR=0.946  GBDT=0.946  (231s + 35s)
+[23:09:40]   tcn      dim=  64  FEIF AUC=0.622  probe LR=0.996  GBDT=1.000  (28s + 3s)
+[23:16:04]   fused    dim= 832  FEIF AUC=0.708  probe LR=0.998  GBDT=1.000  (328s + 50s)
+[23:16:35]   umap     dim=  64  FEIF AUC=0.572  probe LR=0.985  GBDT=0.999  (28s + 3s)
+[23:16:35]   tam M1 (UMAP+VAE+FEIF) dogrulama AUC=0.699
+[23:16:36] == TESHIS veremi seed 0: fit=200,000 (attack 0.367)  val=50,000 (attack 0.368)
+[23:16:47]   raw      dim=  18  FEIF AUC=0.632  probe LR=0.748  GBDT=0.919  (8s + 2s)
+[23:23:33]   roberta  dim= 768  FEIF AUC=0.545  probe LR=0.723  GBDT=0.745  (338s + 53s)
+[23:24:18]   tcn      dim=  64  FEIF AUC=0.708  probe LR=0.895  GBDT=0.955  (29s + 14s)
+[23:33:45]   fused    dim= 832  FEIF AUC=0.555  probe LR=0.921  GBDT=0.953  (506s + 54s)
+[23:34:18]   umap     dim=  64  FEIF AUC=0.602  probe LR=0.735  GBDT=0.842  (25s + 8s)
+[23:34:18]   tam M1 (UMAP+VAE+FEIF) dogrulama AUC=0.622

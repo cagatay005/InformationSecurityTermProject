@@ -1,0 +1,57 @@
+{
+ "experiment": "M3",
+ "branches": [
+  "tcn",
+  "tabllm"
+ ],
+ "dataset": "veremi",
+ "seed": 2,
+ "fused_dim": 832,
+ "note": "supplementary analysis, uses labels; not part of A-CIDS",
+ "probe_logreg": {
+  "threshold": 0.3977555653463309,
+  "test": {
+   "accuracy": 0.8968810894579462,
+   "precision": 0.9328815360413389,
+   "recall": 0.7741142093910879,
+   "f1": 0.8461144143569537,
+   "macro_f1": 0.8842877504376989,
+   "fpr": 0.03218192716918927,
+   "auc": 0.91392803487346,
+   "confusion": {
+    "tn": 387495,
+    "fp": 12885,
+    "fn": 52258,
+    "tp": 179089
+   }
+  },
+  "fit_seconds": 3.3,
+  "inference_ms_per_sample": 0.016632131586716014
+ },
+ "probe_gbdt": {
+  "threshold": 0.3869900951695069,
+  "test": {
+   "accuracy": 0.9317141740023777,
+   "precision": 0.9627597059329743,
+   "recall": 0.8462698889546871,
+   "f1": 0.900764201682992,
+   "macro_f1": 0.924356220964283,
+   "fpr": 0.018914531195364404,
+   "auc": 0.9554744840318463,
+   "confusion": {
+    "tn": 392807,
+    "fp": 7573,
+    "fn": 35565,
+    "tp": 195782
+   }
+  },
+  "fit_seconds": 35.3,
+  "inference_ms_per_sample": 0.021052034416749625
+ },
+ "detector_check_umap": {
+  "feif_version": "v2-projection-range (9 Nov)",
+  "feif_auc": 0.5593983120421652,
+  "sklearn_iforest_auc": 0.5532789292300374
+ },
+ "total_seconds": 431.6
+}

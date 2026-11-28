@@ -1,0 +1,21 @@
+{
+  "model": "roberta-base",
+  "frozen": true,
+  "pooling": "mean(last_hidden_state, attention_mask)",
+  "dim": 768,
+  "dtype": "float16",
+  "max_len": 256,
+  "rows": 2690120,
+  "unique_texts": 37144,
+  "tokens_mean": 78.5385,
+  "tokens_max": 642,
+  "truncated_share": 0.007,
+  "seconds": 52.7,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.1+cu126",
+  "nan_rows": 0,
+  "example_text": "proto=tcp conn_state=OTH weird_name=bad_TCP_checksum weird_notice=F",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "written": "2026-11-08 22:38:05"
+}

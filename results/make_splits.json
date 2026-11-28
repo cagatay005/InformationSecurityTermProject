@@ -1,0 +1,77 @@
+{
+  "veremi": {
+    "rows": 3158633,
+    "fingerprint": "ee46e78f089c4c83",
+    "seeds": {
+      "0": {
+        "train": 2526906,
+        "test": 631727,
+        "train_attack_ratio": 0.3662,
+        "test_attack_ratio": 0.3662
+      },
+      "1": {
+        "train": 2526906,
+        "test": 631727,
+        "train_attack_ratio": 0.3662,
+        "test_attack_ratio": 0.3662
+      },
+      "2": {
+        "train": 2526906,
+        "test": 631727,
+        "train_attack_ratio": 0.3662,
+        "test_attack_ratio": 0.3662
+      },
+      "3": {
+        "train": 2526906,
+        "test": 631727,
+        "train_attack_ratio": 0.3662,
+        "test_attack_ratio": 0.3662
+      },
+      "4": {
+        "train": 2526906,
+        "test": 631727,
+        "train_attack_ratio": 0.3662,
+        "test_attack_ratio": 0.3662
+      }
+    }
+  },
+  "ton": {
+    "rows": 2690120,
+    "fingerprint": "97d6f9e8ebb87c29",
+    "seeds": {
+      "0": {
+        "train": 2152096,
+        "test": 538024,
+        "train_attack_ratio": 0.704,
+        "test_attack_ratio": 0.704
+      },
+      "1": {
+        "train": 2152096,
+        "test": 538024,
+        "train_attack_ratio": 0.704,
+        "test_attack_ratio": 0.704
+      },
+      "2": {
+        "train": 2152096,
+        "test": 538024,
+        "train_attack_ratio": 0.704,
+        "test_attack_ratio": 0.704
+      },
+      "3": {
+        "train": 2152096,
+        "test": 538024,
+        "train_attack_ratio": 0.704,
+        "test_attack_ratio": 0.704
+      },
+      "4": {
+        "train": 2152096,
+        "test": 538024,
+        "train_attack_ratio": 0.704,
+        "test_attack_ratio": 0.704
+      }
+    }
+  },
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "written": "2026-11-08 20:58:33"
+}

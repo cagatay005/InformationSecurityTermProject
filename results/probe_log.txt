@@ -1,0 +1,227 @@
+[12:01:46] == EK ANALIZ M1 | ton | seed 0
+[12:01:50]   TCN onbellekten: tcn_ton_seed0.npy
+[12:02:13]   sonda logreg: AUC=0.9969 MacroF1=0.9812 FPR=0.0219 F1=0.9888
+[12:03:17]   sonda gbdt  : AUC=0.9999 MacroF1=0.9977 FPR=0.0034 F1=0.9987
+[12:04:57]   dedektor kontrolu (UMAP): FEIF AUC=0.4861  sklearn IForest AUC=0.7297
+[12:04:57] == EK ANALIZ M1 | ton | seed 1
+[12:04:57]   TCN onbellekten: tcn_ton_seed1.npy
+[12:05:20]   sonda logreg: AUC=0.9975 MacroF1=0.9829 FPR=0.0196 F1=0.9898
+[12:06:21]   sonda gbdt  : AUC=0.9999 MacroF1=0.9977 FPR=0.0033 F1=0.9986
+[12:08:06]   dedektor kontrolu (UMAP): FEIF AUC=0.4106  sklearn IForest AUC=0.7200
+[12:08:06] == EK ANALIZ M1 | ton | seed 2
+[12:08:06]   TCN onbellekten: tcn_ton_seed2.npy
+[12:08:27]   sonda logreg: AUC=0.9966 MacroF1=0.9788 FPR=0.0119 F1=0.9872
+[12:10:07]   sonda gbdt  : AUC=0.9999 MacroF1=0.9975 FPR=0.0033 F1=0.9985
+[12:12:48]   dedektor kontrolu (UMAP): FEIF AUC=0.5303  sklearn IForest AUC=0.7671
+[12:12:48] == EK ANALIZ M1 | ton | seed 3
+[12:12:48]   TCN onbellekten: tcn_ton_seed3.npy
+[12:13:09]   sonda logreg: AUC=0.9970 MacroF1=0.9795 FPR=0.0273 F1=0.9878
+[12:14:10]   sonda gbdt  : AUC=1.0000 MacroF1=0.9977 FPR=0.0028 F1=0.9986
+[12:15:49]   dedektor kontrolu (UMAP): FEIF AUC=0.4369  sklearn IForest AUC=0.6948
+[12:15:49] == EK ANALIZ M1 | ton | seed 4
+[12:15:49]   TCN onbellekten: tcn_ton_seed4.npy
+[12:16:09]   sonda logreg: AUC=0.9974 MacroF1=0.9834 FPR=0.0110 F1=0.9900
+[12:17:09]   sonda gbdt  : AUC=1.0000 MacroF1=0.9977 FPR=0.0031 F1=0.9986
+[12:18:52]   dedektor kontrolu (UMAP): FEIF AUC=0.6004  sklearn IForest AUC=0.7218
+[12:18:56] == EK ANALIZ M1 | veremi | seed 0
+[12:19:01]   TCN onbellekten: tcn_veremi_seed0.npy
+[12:20:41]   sonda logreg: AUC=0.9165 MacroF1=0.8863 FPR=0.0320 F1=0.8489
+[12:21:48]   sonda gbdt  : AUC=0.9527 MacroF1=0.9188 FPR=0.0244 F1=0.8937
+[12:27:28]   dedektor kontrolu (UMAP): FEIF AUC=0.6019  sklearn IForest AUC=0.5403
+[12:27:29] == EK ANALIZ M1 | veremi | seed 1
+[12:27:29]   TCN onbellekten: tcn_veremi_seed1.npy
+[12:28:06]   sonda logreg: AUC=0.9180 MacroF1=0.8934 FPR=0.0247 F1=0.8581
+[12:29:03]   sonda gbdt  : AUC=0.9546 MacroF1=0.9225 FPR=0.0227 F1=0.8986
+[12:34:48]   dedektor kontrolu (UMAP): FEIF AUC=0.5973  sklearn IForest AUC=0.5726
+[12:34:49] == EK ANALIZ M1 | veremi | seed 2
+[12:34:49]   TCN onbellekten: tcn_veremi_seed2.npy
+[12:35:44]   sonda logreg: AUC=0.9170 MacroF1=0.8880 FPR=0.0278 F1=0.8509
+[12:36:40]   sonda gbdt  : AUC=0.9558 MacroF1=0.9249 FPR=0.0178 F1=0.9014
+[12:42:19]   dedektor kontrolu (UMAP): FEIF AUC=0.6006  sklearn IForest AUC=0.5327
+[12:42:20] == EK ANALIZ M1 | veremi | seed 3
+[12:42:20]   TCN onbellekten: tcn_veremi_seed3.npy
+[12:42:53]   sonda logreg: AUC=0.9200 MacroF1=0.8927 FPR=0.0215 F1=0.8567
+[12:43:47]   sonda gbdt  : AUC=0.9577 MacroF1=0.9251 FPR=0.0180 F1=0.9017
+[12:49:54]   dedektor kontrolu (UMAP): FEIF AUC=0.5473  sklearn IForest AUC=0.5264
+[12:49:55] == EK ANALIZ M1 | veremi | seed 4
+[12:49:55]   TCN onbellekten: tcn_veremi_seed4.npy
+[12:50:38]   sonda logreg: AUC=0.9172 MacroF1=0.8879 FPR=0.0311 F1=0.8512
+[12:51:51]   sonda gbdt  : AUC=0.9557 MacroF1=0.9228 FPR=0.0189 F1=0.8987
+[12:59:11]   dedektor kontrolu (UMAP): FEIF AUC=0.5737  sklearn IForest AUC=0.5421
+[21:59:54] == EK ANALIZ M1 | ton | seed 0
+[21:59:56]   TCN onbellekten: tcn_ton_seed0.npy
+[22:05:21]   dedektor kontrolu (UMAP): FEIF AUC=0.5759  sklearn IForest AUC=0.7297
+[22:05:21] == EK ANALIZ M1 | ton | seed 1
+[22:05:21]   TCN onbellekten: tcn_ton_seed1.npy
+[22:10:32]   dedektor kontrolu (UMAP): FEIF AUC=0.5119  sklearn IForest AUC=0.7200
+[22:10:32] == EK ANALIZ M1 | ton | seed 2
+[22:10:32]   TCN onbellekten: tcn_ton_seed2.npy
+[22:15:53]   dedektor kontrolu (UMAP): FEIF AUC=0.5359  sklearn IForest AUC=0.7671
+[22:15:53] == EK ANALIZ M1 | ton | seed 3
+[22:15:53]   TCN onbellekten: tcn_ton_seed3.npy
+[22:21:02]   dedektor kontrolu (UMAP): FEIF AUC=0.6237  sklearn IForest AUC=0.6948
+[22:21:02] == EK ANALIZ M1 | ton | seed 4
+[22:21:02]   TCN onbellekten: tcn_ton_seed4.npy
+[22:25:59]   dedektor kontrolu (UMAP): FEIF AUC=0.6736  sklearn IForest AUC=0.7218
+[22:26:03] == EK ANALIZ M1 | veremi | seed 0
+[22:26:05]   TCN onbellekten: tcn_veremi_seed0.npy
+[22:32:26]   dedektor kontrolu (UMAP): FEIF AUC=0.6019  sklearn IForest AUC=0.5403
+[22:32:26] == EK ANALIZ M1 | veremi | seed 1
+[22:32:26]   TCN onbellekten: tcn_veremi_seed1.npy
+[22:38:53]   dedektor kontrolu (UMAP): FEIF AUC=0.5973  sklearn IForest AUC=0.5726
+[22:38:53] == EK ANALIZ M1 | veremi | seed 2
+[22:38:53]   TCN onbellekten: tcn_veremi_seed2.npy
+[22:49:27]   dedektor kontrolu (UMAP): FEIF AUC=0.6006  sklearn IForest AUC=0.5327
+[22:49:28] == EK ANALIZ M1 | veremi | seed 3
+[22:49:28]   TCN onbellekten: tcn_veremi_seed3.npy
+[22:56:05]   dedektor kontrolu (UMAP): FEIF AUC=0.5473  sklearn IForest AUC=0.5264
+[22:56:06] == EK ANALIZ M1 | veremi | seed 4
+[22:56:06]   TCN onbellekten: tcn_veremi_seed4.npy
+[23:03:37]   dedektor kontrolu (UMAP): FEIF AUC=0.5737  sklearn IForest AUC=0.5421
+[01:22:25] == EK ANALIZ M2 | ton | seed 0
+[01:23:28]   sonda logreg: AUC=0.9959 MacroF1=0.9764 FPR=0.0362 F1=0.9861
+[01:25:28]   sonda gbdt  : AUC=0.9997 MacroF1=0.9953 FPR=0.0072 F1=0.9972
+[01:30:51]   dedektor kontrolu (UMAP): FEIF AUC=0.4647  sklearn IForest AUC=0.4622
+[01:30:52] == EK ANALIZ M2 | ton | seed 1
+[01:31:30]   sonda logreg: AUC=0.9965 MacroF1=0.9769 FPR=0.0360 F1=0.9864
+[01:33:25]   sonda gbdt  : AUC=0.9998 MacroF1=0.9954 FPR=0.0070 F1=0.9973
+[01:38:44]   dedektor kontrolu (UMAP): FEIF AUC=0.5047  sklearn IForest AUC=0.4978
+[01:38:45] == EK ANALIZ M2 | ton | seed 2
+[01:39:24]   sonda logreg: AUC=0.9957 MacroF1=0.9752 FPR=0.0426 F1=0.9854
+[01:41:14]   sonda gbdt  : AUC=0.9997 MacroF1=0.9951 FPR=0.0068 F1=0.9971
+[01:46:37]   dedektor kontrolu (UMAP): FEIF AUC=0.5177  sklearn IForest AUC=0.5036
+[01:46:37] == EK ANALIZ M2 | ton | seed 3
+[01:47:18]   sonda logreg: AUC=0.9958 MacroF1=0.9742 FPR=0.0428 F1=0.9848
+[01:49:08]   sonda gbdt  : AUC=0.9997 MacroF1=0.9953 FPR=0.0066 F1=0.9972
+[01:54:31]   dedektor kontrolu (UMAP): FEIF AUC=0.5357  sklearn IForest AUC=0.5458
+[01:54:31] == EK ANALIZ M2 | ton | seed 4
+[01:55:11]   sonda logreg: AUC=0.9957 MacroF1=0.9755 FPR=0.0409 F1=0.9856
+[01:57:01]   sonda gbdt  : AUC=0.9997 MacroF1=0.9953 FPR=0.0078 F1=0.9972
+[07:53:54] == EK ANALIZ M2 | ton | seed 0: zaten tamam, atlandi
+[07:53:54] == EK ANALIZ M2 | ton | seed 1: zaten tamam, atlandi
+[07:53:54] == EK ANALIZ M2 | ton | seed 2: zaten tamam, atlandi
+[07:53:54] == EK ANALIZ M2 | ton | seed 3: zaten tamam, atlandi
+[07:53:54] == EK ANALIZ M2 | ton | seed 4
+[07:56:05]   sonda logreg: AUC=0.9957 MacroF1=0.9755 FPR=0.0409 F1=0.9856
+[08:00:41]   sonda gbdt  : AUC=0.9997 MacroF1=0.9953 FPR=0.0078 F1=0.9972
+[08:05:49]   dedektor kontrolu (UMAP): FEIF AUC=0.4733  sklearn IForest AUC=0.5128
+[09:56:27] == EK ANALIZ M2 | veremi | seed 0
+[09:58:49]   sonda logreg: AUC=0.7247 MacroF1=0.6925 FPR=0.1038 F1=0.5709
+[10:00:58]   sonda gbdt  : AUC=0.7516 MacroF1=0.7033 FPR=0.0855 F1=0.5827
+[10:06:31]   dedektor kontrolu (UMAP): FEIF AUC=0.4981  sklearn IForest AUC=0.4934
+[10:06:32] == EK ANALIZ M2 | veremi | seed 1
+[10:07:57]   sonda logreg: AUC=0.7236 MacroF1=0.6917 FPR=0.1031 F1=0.5695
+[10:09:59]   sonda gbdt  : AUC=0.7491 MacroF1=0.7021 FPR=0.1123 F1=0.5888
+[10:15:30]   dedektor kontrolu (UMAP): FEIF AUC=0.4869  sklearn IForest AUC=0.4899
+[10:15:30] == EK ANALIZ M2 | veremi | seed 2
+[10:16:36]   sonda logreg: AUC=0.7221 MacroF1=0.6905 FPR=0.0878 F1=0.5627
+[10:18:26]   sonda gbdt  : AUC=0.7493 MacroF1=0.7030 FPR=0.0917 F1=0.5839
+[10:23:53]   dedektor kontrolu (UMAP): FEIF AUC=0.4850  sklearn IForest AUC=0.4962
+[10:23:54] == EK ANALIZ M2 | veremi | seed 3
+[10:24:56]   sonda logreg: AUC=0.7220 MacroF1=0.6910 FPR=0.0691 F1=0.5577
+[10:26:46]   sonda gbdt  : AUC=0.7495 MacroF1=0.7031 FPR=0.0883 F1=0.5831
+[10:32:18]   dedektor kontrolu (UMAP): FEIF AUC=0.4714  sklearn IForest AUC=0.4799
+[10:32:19] == EK ANALIZ M2 | veremi | seed 4
+[10:33:24]   sonda logreg: AUC=0.7220 MacroF1=0.6918 FPR=0.0827 F1=0.5632
+[10:35:17]   sonda gbdt  : AUC=0.7503 MacroF1=0.7043 FPR=0.0937 F1=0.5868
+[10:40:46]   dedektor kontrolu (UMAP): FEIF AUC=0.4968  sklearn IForest AUC=0.5077
+[13:02:00] == EK ANALIZ M3 | ton | seed 0
+[13:02:03]   TCN onbellekten: tcn_ton_seed0.npy
+[13:02:47]   sonda logreg: AUC=0.9989 MacroF1=0.9909 FPR=0.0143 F1=0.9946
+[13:03:54]   sonda gbdt  : AUC=1.0000 MacroF1=0.9982 FPR=0.0030 F1=0.9989
+[13:09:13]   dedektor kontrolu (UMAP): FEIF AUC=0.6014  sklearn IForest AUC=0.7596
+[13:09:14] == EK ANALIZ M3 | ton | seed 1
+[13:09:14]   TCN onbellekten: tcn_ton_seed1.npy
+[13:09:47]   sonda logreg: AUC=0.9992 MacroF1=0.9924 FPR=0.0109 F1=0.9955
+[13:10:49]   sonda gbdt  : AUC=1.0000 MacroF1=0.9982 FPR=0.0025 F1=0.9989
+[13:15:58]   dedektor kontrolu (UMAP): FEIF AUC=0.5118  sklearn IForest AUC=0.8190
+[13:15:59] == EK ANALIZ M3 | ton | seed 2
+[13:15:59]   TCN onbellekten: tcn_ton_seed2.npy
+[13:16:22]   sonda logreg: AUC=0.9989 MacroF1=0.9906 FPR=0.0157 F1=0.9944
+[13:17:27]   sonda gbdt  : AUC=1.0000 MacroF1=0.9981 FPR=0.0018 F1=0.9989
+[13:22:38]   dedektor kontrolu (UMAP): FEIF AUC=0.5086  sklearn IForest AUC=0.7886
+[13:22:38] == EK ANALIZ M3 | ton | seed 3
+[13:22:38]   TCN onbellekten: tcn_ton_seed3.npy
+[13:23:01]   sonda logreg: AUC=0.9991 MacroF1=0.9918 FPR=0.0120 F1=0.9951
+[13:24:06]   sonda gbdt  : AUC=1.0000 MacroF1=0.9983 FPR=0.0028 F1=0.9990
+[13:29:19]   dedektor kontrolu (UMAP): FEIF AUC=0.4911  sklearn IForest AUC=0.7262
+[13:29:19] == EK ANALIZ M3 | ton | seed 4
+[13:29:19]   TCN onbellekten: tcn_ton_seed4.npy
+[13:29:42]   sonda logreg: AUC=0.9991 MacroF1=0.9911 FPR=0.0121 F1=0.9947
+[13:30:48]   sonda gbdt  : AUC=1.0000 MacroF1=0.9982 FPR=0.0034 F1=0.9989
+[13:36:04]   dedektor kontrolu (UMAP): FEIF AUC=0.4588  sklearn IForest AUC=0.7484
+[15:11:10] == EK ANALIZ M3 | veremi | seed 0
+[15:11:12]   TCN onbellekten: tcn_veremi_seed0.npy
+[15:11:47]   sonda logreg: AUC=0.9128 MacroF1=0.8812 FPR=0.0305 F1=0.8415
+[15:12:45]   sonda gbdt  : AUC=0.9533 MacroF1=0.9194 FPR=0.0186 F1=0.8940
+[15:18:26]   dedektor kontrolu (UMAP): FEIF AUC=0.5407  sklearn IForest AUC=0.4872
+[15:18:26] == EK ANALIZ M3 | veremi | seed 1
+[15:18:26]   TCN onbellekten: tcn_veremi_seed1.npy
+[15:19:03]   sonda logreg: AUC=0.9144 MacroF1=0.8888 FPR=0.0252 F1=0.8516
+[15:20:01]   sonda gbdt  : AUC=0.9543 MacroF1=0.9219 FPR=0.0233 F1=0.8978
+[15:25:39]   dedektor kontrolu (UMAP): FEIF AUC=0.5565  sklearn IForest AUC=0.5629
+[15:25:39] == EK ANALIZ M3 | veremi | seed 2
+[15:25:39]   TCN onbellekten: tcn_veremi_seed2.npy
+[15:26:09]   sonda logreg: AUC=0.9139 MacroF1=0.8843 FPR=0.0322 F1=0.8461
+[15:27:06]   sonda gbdt  : AUC=0.9555 MacroF1=0.9244 FPR=0.0189 F1=0.9008
+[15:32:51]   dedektor kontrolu (UMAP): FEIF AUC=0.5594  sklearn IForest AUC=0.5533
+[15:32:51] == EK ANALIZ M3 | veremi | seed 3
+[15:32:51]   TCN onbellekten: tcn_veremi_seed3.npy
+[15:33:18]   sonda logreg: AUC=0.9170 MacroF1=0.8902 FPR=0.0290 F1=0.8541
+[15:34:15]   sonda gbdt  : AUC=0.9579 MacroF1=0.9252 FPR=0.0162 F1=0.9017
+[15:39:57]   dedektor kontrolu (UMAP): FEIF AUC=0.5272  sklearn IForest AUC=0.4798
+[15:39:57] == EK ANALIZ M3 | veremi | seed 4
+[15:39:57]   TCN onbellekten: tcn_veremi_seed4.npy
+[15:40:24]   sonda logreg: AUC=0.9134 MacroF1=0.8821 FPR=0.0340 F1=0.8432
+[15:41:20]   sonda gbdt  : AUC=0.9556 MacroF1=0.9228 FPR=0.0189 F1=0.8986
+[15:47:07]   dedektor kontrolu (UMAP): FEIF AUC=0.5752  sklearn IForest AUC=0.5378
+[17:44:22] == EK ANALIZ M4 | ton | seed 0
+[17:44:27]   TCN onbellekten: tcn_ton_seed0.npy
+[17:45:22]   sonda logreg: AUC=0.9991 MacroF1=0.9924 FPR=0.0131 F1=0.9955
+[17:47:26]   sonda gbdt  : AUC=1.0000 MacroF1=0.9983 FPR=0.0018 F1=0.9990
+[17:52:35]   dedektor kontrolu (UMAP): FEIF AUC=0.4990  sklearn IForest AUC=0.7693
+[17:52:36] == EK ANALIZ M4 | ton | seed 1
+[17:52:36]   TCN onbellekten: tcn_ton_seed1.npy
+[17:53:16]   sonda logreg: AUC=0.9992 MacroF1=0.9931 FPR=0.0082 F1=0.9959
+[17:55:08]   sonda gbdt  : AUC=1.0000 MacroF1=0.9983 FPR=0.0024 F1=0.9990
+[18:00:11]   dedektor kontrolu (UMAP): FEIF AUC=0.5077  sklearn IForest AUC=0.7609
+[18:00:12] == EK ANALIZ M4 | ton | seed 2
+[18:00:12]   TCN onbellekten: tcn_ton_seed2.npy
+[18:00:55]   sonda logreg: AUC=0.9991 MacroF1=0.9918 FPR=0.0109 F1=0.9951
+[18:02:46]   sonda gbdt  : AUC=1.0000 MacroF1=0.9980 FPR=0.0017 F1=0.9988
+[18:15:26]   dedektor kontrolu (UMAP): FEIF AUC=0.5364  sklearn IForest AUC=0.8074
+[18:15:27] == EK ANALIZ M4 | ton | seed 3
+[18:15:28]   TCN onbellekten: tcn_ton_seed3.npy
+[18:18:30]   sonda logreg: AUC=0.9992 MacroF1=0.9927 FPR=0.0126 F1=0.9957
+[18:23:06]   sonda gbdt  : AUC=1.0000 MacroF1=0.9985 FPR=0.0017 F1=0.9991
+[18:40:44]   dedektor kontrolu (UMAP): FEIF AUC=0.5177  sklearn IForest AUC=0.6996
+[18:40:47] == EK ANALIZ M4 | ton | seed 4
+[18:40:47]   TCN onbellekten: tcn_ton_seed4.npy
+[18:43:07]   sonda logreg: AUC=0.9993 MacroF1=0.9918 FPR=0.0126 F1=0.9952
+[18:49:40]   sonda gbdt  : AUC=1.0000 MacroF1=0.9983 FPR=0.0024 F1=0.9990
+[18:56:26]   dedektor kontrolu (UMAP): FEIF AUC=0.5644  sklearn IForest AUC=0.7548
+[22:44:38] == EK ANALIZ M4 | veremi | seed 0
+[22:44:42]   TCN onbellekten: tcn_veremi_seed0.npy
+[22:47:26]   sonda logreg: AUC=0.9201 MacroF1=0.8895 FPR=0.0281 F1=0.8530
+[22:50:14]   sonda gbdt  : AUC=0.9526 MacroF1=0.9187 FPR=0.0166 F1=0.8928
+[22:55:47]   dedektor kontrolu (UMAP): FEIF AUC=0.5330  sklearn IForest AUC=0.5247
+[22:55:48] == EK ANALIZ M4 | veremi | seed 1
+[22:55:48]   TCN onbellekten: tcn_veremi_seed1.npy
+[22:58:14]   sonda logreg: AUC=0.9222 MacroF1=0.8954 FPR=0.0287 F1=0.8615
+[23:00:39]   sonda gbdt  : AUC=0.9542 MacroF1=0.9222 FPR=0.0198 F1=0.8979
+[23:07:31]   dedektor kontrolu (UMAP): FEIF AUC=0.5304  sklearn IForest AUC=0.5227
+[23:07:32] == EK ANALIZ M4 | veremi | seed 2
+[23:07:32]   TCN onbellekten: tcn_veremi_seed2.npy
+[23:10:30]   sonda logreg: AUC=0.9200 MacroF1=0.8905 FPR=0.0289 F1=0.8545
+[23:17:57]   sonda gbdt  : AUC=0.9553 MacroF1=0.9240 FPR=0.0158 F1=0.9000
+[23:26:03]   dedektor kontrolu (UMAP): FEIF AUC=0.5246  sklearn IForest AUC=0.4841
+[23:26:04] == EK ANALIZ M4 | veremi | seed 3
+[23:26:04]   TCN onbellekten: tcn_veremi_seed3.npy
+[23:28:28]   sonda logreg: AUC=0.9239 MacroF1=0.8959 FPR=0.0238 F1=0.8615
+[23:30:47]   sonda gbdt  : AUC=0.9576 MacroF1=0.9250 FPR=0.0199 F1=0.9017
+[23:36:28]   dedektor kontrolu (UMAP): FEIF AUC=0.5235  sklearn IForest AUC=0.5170
+[23:36:29] == EK ANALIZ M4 | veremi | seed 4
+[23:36:29]   TCN onbellekten: tcn_veremi_seed4.npy
+[23:39:51]   sonda logreg: AUC=0.9209 MacroF1=0.8903 FPR=0.0305 F1=0.8544
+[23:43:05]   sonda gbdt  : AUC=0.9555 MacroF1=0.9224 FPR=0.0202 F1=0.8982
+[23:49:18]   dedektor kontrolu (UMAP): FEIF AUC=0.5765  sklearn IForest AUC=0.5401

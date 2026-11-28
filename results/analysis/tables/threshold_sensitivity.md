@@ -1,0 +1,34 @@
+| dataset   | experiment   | threshold_rule                          |   flagged_share |   precision |   recall |   macro_f1 |   fpr |
+|:----------|:-------------|:----------------------------------------|----------------:|------------:|---------:|-----------:|------:|
+| ToN-IoT   | M1           | paper rule, validation scores (primary) |           0.025 |       0.412 |    0.015 |      0.237 | 0.047 |
+| ToN-IoT   | M1           | paper rule, test scores (transductive)  |           0.025 |       0.412 |    0.015 |      0.237 | 0.048 |
+| ToN-IoT   | M1           | paper rule, normal validation scores    |           0.025 |       0.377 |    0.016 |      0.238 | 0.045 |
+| ToN-IoT   | M1           | tuned: max Macro-F1 (validation labels) |           0.831 |       0.794 |    0.937 |      0.697 | 0.578 |
+| ToN-IoT   | M2           | paper rule, validation scores (primary) |           0.051 |       0.189 |    0.014 |      0.218 | 0.138 |
+| ToN-IoT   | M2           | paper rule, test scores (transductive)  |           0.051 |       0.189 |    0.014 |      0.218 | 0.138 |
+| ToN-IoT   | M2           | paper rule, normal validation scores    |           0.011 |       0.065 |    0.001 |      0.224 | 0.033 |
+| ToN-IoT   | M2           | tuned: max Macro-F1 (validation labels) |           0.89  |       0.755 |    0.954 |      0.613 | 0.737 |
+| ToN-IoT   | M3           | paper rule, validation scores (primary) |           0.034 |       0.149 |    0.007 |      0.219 | 0.096 |
+| ToN-IoT   | M3           | paper rule, test scores (transductive)  |           0.034 |       0.151 |    0.008 |      0.219 | 0.097 |
+| ToN-IoT   | M3           | paper rule, normal validation scores    |           0.017 |       0.062 |    0.001 |      0.221 | 0.053 |
+| ToN-IoT   | M3           | tuned: max Macro-F1 (validation labels) |           0.852 |       0.772 |    0.935 |      0.651 | 0.656 |
+| ToN-IoT   | M4           | paper rule, validation scores (primary) |           0.037 |       0.384 |    0.022 |      0.239 | 0.072 |
+| ToN-IoT   | M4           | paper rule, test scores (transductive)  |           0.037 |       0.383 |    0.023 |      0.239 | 0.072 |
+| ToN-IoT   | M4           | paper rule, normal validation scores    |           0.024 |       0.339 |    0.017 |      0.239 | 0.041 |
+| ToN-IoT   | M4           | tuned: max Macro-F1 (validation labels) |           0.859 |       0.773 |    0.942 |      0.655 | 0.66  |
+| VeReMi    | M1           | paper rule, validation scores (primary) |           0.047 |       0.483 |    0.061 |      0.438 | 0.039 |
+| VeReMi    | M1           | paper rule, test scores (transductive)  |           0.048 |       0.481 |    0.061 |      0.438 | 0.04  |
+| VeReMi    | M1           | paper rule, normal validation scores    |           0.057 |       0.469 |    0.072 |      0.445 | 0.048 |
+| VeReMi    | M1           | tuned: max Macro-F1 (validation labels) |           0.396 |       0.44  |    0.47  |      0.556 | 0.354 |
+| VeReMi    | M2           | paper rule, validation scores (primary) |           0.056 |       0.499 |    0.076 |      0.449 | 0.045 |
+| VeReMi    | M2           | paper rule, test scores (transductive)  |           0.056 |       0.499 |    0.076 |      0.449 | 0.045 |
+| VeReMi    | M2           | paper rule, normal validation scores    |           0.071 |       0.462 |    0.089 |      0.455 | 0.061 |
+| VeReMi    | M2           | tuned: max Macro-F1 (validation labels) |           0.272 |       0.381 |    0.282 |      0.504 | 0.265 |
+| VeReMi    | M3           | paper rule, validation scores (primary) |           0.054 |       0.438 |    0.064 |      0.438 | 0.048 |
+| VeReMi    | M3           | paper rule, test scores (transductive)  |           0.054 |       0.438 |    0.064 |      0.438 | 0.048 |
+| VeReMi    | M3           | paper rule, normal validation scores    |           0.065 |       0.423 |    0.075 |      0.443 | 0.06  |
+| VeReMi    | M3           | tuned: max Macro-F1 (validation labels) |           0.321 |       0.477 |    0.418 |      0.576 | 0.265 |
+| VeReMi    | M4           | paper rule, validation scores (primary) |           0.043 |       0.532 |    0.061 |      0.44  | 0.032 |
+| VeReMi    | M4           | paper rule, test scores (transductive)  |           0.043 |       0.533 |    0.061 |      0.44  | 0.032 |
+| VeReMi    | M4           | paper rule, normal validation scores    |           0.07  |       0.527 |    0.103 |      0.47  | 0.051 |
+| VeReMi    | M4           | tuned: max Macro-F1 (validation labels) |           0.309 |       0.486 |    0.408 |      0.579 | 0.251 |
