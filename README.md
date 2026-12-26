@@ -43,6 +43,8 @@ UMAP, VAE and FEIF settings are identical in all four experiments.
 | Paper threshold rule θ = μ + 2σ (from the saved scores, numpy only) | `python -m src.paper_threshold` | `results/paper_threshold/*.json` | 1 min |
 | Tables and figures | `python -m src.bundle`, `python -m src.analyze`, `python -m src.figure_architecture` | `results/analysis/` | min |
 
+A short live demo of M1 (seed 0, needs `cache/` and `processed/`) is `python -m src.demo --dataset ton`. Its kNN and GBDT rows are diagnostics, not part of A-CIDS.
+
 A quick functional test is `python -m src.pipeline --exp M1 --dataset ton --seeds 0 --smoke`. It uses small samples and runs 2 epochs.
 
 ## 4. Protocol and leakage controls
@@ -50,7 +52,7 @@ A quick functional test is `python -m src.pipeline --exp M1 --dataset ton --seed
 - **Train/test split.** 80/20 stratified, as in the paper, with 5 seeds (0–4). The split files are saved once and used by M1–M4.
 - **Validation.** 10 % of each training split (stratified) is used only for early stopping and for the threshold statistics. The paper describes no validation set, so this is our choice.
 - **Threshold.** Main results use the paper's rule (Alg. 3): a record is an attack if its FEIF score is ≥ μ + 2σ, with μ and σ computed on the validation scores without labels (`src/paper_threshold.py`). The first version chose the threshold that maximises Macro-F1 on the validation labels; it is kept as a secondary "tuned" result (`main_results_tuned_threshold`). `threshold_sensitivity` also shows μ, σ computed on the test scores and on normal validation rows.
-- **Fitting.** Scalers, TCN, UMAP, VAE and FEIF are fitted on training rows only. UMAP, VAE and FEIF use a sample of 200k rows. FEIF is fitted on the normal training rows. The test set is never used for any choice.
+- **Fitting.** Scalers, TCN, UMAP, VAE and FEIF are fitted on training rows only. UMAP, VAE and FEIF use a sample of 200k rows. FEIF is fitted on the normal training rows. The test set is never used for fitting or thresholds. Test metrics were logged during development, when the normal-only FEIF fit and the v2 hyperplane placement were introduced; validation AUC alone supports v2 (ToN-IoT 0.64 to 0.68, VeReMi unchanged).
 - **Excluded inputs.** Identifiers, IP addresses, time stamps and labels are never inputs. RoBERTa and FLAN-T5 are frozen. The TCN is self-supervised (next-step prediction).
 - **Supervised probe.** `src/probe.py` and `src/diagnose.py` use labels. They are a diagnostic, reported separately, and are not part of A-CIDS. `diagnose.py` evaluates on validation rows only.
 
