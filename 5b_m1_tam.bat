@@ -14,6 +14,6 @@ echo M1 tamamlandi. Sonuclar: results\runs\M1_*.json
 pause
 exit /b 0
 :err
-echo HATA - ciktiyi Claude ile paylas.
+echo HATA - yukaridaki ciktiyi inceleyin.
 pause
 exit /b 1

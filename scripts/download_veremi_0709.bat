@@ -25,6 +25,6 @@ if exist "%OUT%\RandomSpeed_0709.zip" (echo [atlandi] RandomSpeed_0709.zip) else
 if exist "%OUT%\RandomSpeedOffset_0709.zip" (echo [atlandi] RandomSpeedOffset_0709.zip) else (echo [indiriliyor] RandomSpeedOffset_0709.zip & curl.exe -f -L --retry 3 -o "%OUT%\RandomSpeedOffset_0709.zip" "https://zenodo.org/records/20090854/files/RandomSpeedOffset_0709.zip?download=1" || (del "%OUT%\RandomSpeedOffset_0709.zip" 2>nul & set FAILED=1 & echo [HATA] RandomSpeedOffset_0709.zip))
 curl.exe -f -L -o "%OUT%\README.md" "https://zenodo.org/records/20090854/files/README.md?download=1"
 echo.
-if defined FAILED (echo Bazi dosyalar inmedi. Ciktiyi Claude ile paylas.) else (echo Tum dosyalar indi.)
+if defined FAILED (echo Bazi dosyalar inmedi. Betigi tekrar calistirin.) else (echo Tum dosyalar indi.)
 dir "%OUT%"
 endlocal

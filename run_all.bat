@@ -28,6 +28,7 @@ for %%E in (M1 M2 M3 M4) do (
     python -m src.probe --exp %%E --dataset %%D --seeds 0 1 2 3 4 --skip-done || goto :err
   )
 )
+python -m src.knn_check || goto :err
 echo [5/6] Stage-wise diagnostics (validation rows only)...
 python -m src.diagnose --datasets ton veremi --seed 0 || goto :err
 echo [6/6] Paper threshold rule, tables and figures...

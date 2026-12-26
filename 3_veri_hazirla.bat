@@ -13,6 +13,6 @@ echo Veri hazirlama tamamlandi. Sonuclar: results\prepare_*.json, results\make_s
 pause
 exit /b 0
 :err
-echo HATA: Adim yarida kaldi. Yukaridaki mesaji Claude ile paylas.
+echo HATA: Adim yarida kaldi. Yukaridaki hata mesajini inceleyin.
 pause
 exit /b 1

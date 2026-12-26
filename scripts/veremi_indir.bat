@@ -27,7 +27,7 @@ call :get RandomSpeed_0709.zip
 call :get RandomSpeedOffset_0709.zip
 if not exist "%OUT%\README.md" curl.exe -s -f -L -o "%OUT%\README.md" "https://zenodo.org/records/20090854/files/README.md?download=1"
 echo.
-if defined FAILED (echo Bazi dosyalar inmedi: !FAILED! - Betigi tekrar calistir veya ciktiyi Claude ile paylas.) else (echo Tum dosyalar indi.)
+if defined FAILED (echo Bazi dosyalar inmedi: !FAILED! - Betigi tekrar calistir veya ciktiyi inceleyin.) else (echo Tum dosyalar indi.)
 dir "%OUT%"
 pause
 exit /b

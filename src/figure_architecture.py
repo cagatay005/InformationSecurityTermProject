@@ -118,7 +118,7 @@ def main():
     ax.text(0.438, 0.055, "TabLLM branch (this work)", ha="center", fontsize=5.8, style="italic", color="#8A6A1F")
     box(ax, 0.565, 0.35, 0.068, 0.30, "Fusion\nz-score\n/ sqrt(d)\nconcat\n(M1-M4)", TEAL_L, ec=TEAL, fs=5.6)
     steps = [("UMAP\n64-d", NAVY, "white"), ("VAE\nlatent 32\ntop-16", NAVY, "white"),
-             ("FEIF\n100 trees\ndepth 10\neps 0.05", CORAL, "white"), ("Threshold\nmax\nMacro-F1\n(validation)", GREY_L, "black")]
+             ("FEIF\n100 trees\ndepth 10\neps 0.05", CORAL, "white"), ("Threshold\n\u03bc + 2\u03c3\n(validation\nscores)", GREY_L, "black")]
     x = 0.650
     for t, c, tc in steps:
         arrow(ax, x - 0.017, 0.5, x, 0.5)

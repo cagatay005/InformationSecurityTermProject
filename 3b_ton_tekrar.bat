@@ -8,6 +8,6 @@ echo Tamamlandi.
 pause
 exit /b 0
 :err
-echo HATA - ciktiyi Claude ile paylas.
+echo HATA - yukaridaki ciktiyi inceleyin.
 pause
 exit /b 1

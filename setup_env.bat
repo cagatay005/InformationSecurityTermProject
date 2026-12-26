@@ -11,5 +11,5 @@ echo.
 echo Kurulum tamamlandi.
 goto :eof
 :err
-echo HATA: Kurulum yarida kaldi. Yukaridaki mesaji Claude ile paylas.
+echo HATA: Kurulum yarida kaldi. Yukaridaki hata mesajini inceleyin.
 exit /b 1

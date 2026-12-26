@@ -39,11 +39,12 @@ UMAP, VAE and FEIF settings are identical in all four experiments.
 | TabLLM embeddings (frozen FLAN-T5, layer 6) | `python scripts\download_tabllm_model.py`, then `python -m src.embed_tabllm ton\|veremi` | `embeddings/tabllm_*` | 6.5 h |
 | A-CIDS pipeline (TCN is trained inside) | `python -m src.pipeline --exp M1 --dataset ton --seeds 0 1 2 3 4` | `results/runs/*.json` | ~25 min per run |
 | Supplementary probe and detector check | `python -m src.probe --exp M1 --dataset ton` | `results/probes/*.json` | ~8 min per run |
+| Detector comparison on the UMAP output: FEIF, IsolationForest, kNN | `python -m src.knn_check` | `results/knn_check/*.json` | ~1.5 h |
 | Stage-wise diagnostics | `python -m src.diagnose` | `results/diagnose_*.json` | 30 min |
 | Paper threshold rule θ = μ + 2σ (from the saved scores, numpy only) | `python -m src.paper_threshold` | `results/paper_threshold/*.json` | 1 min |
 | Tables and figures | `python -m src.bundle`, `python -m src.analyze`, `python -m src.figure_architecture` | `results/analysis/` | min |
 
-A short live demo of M1 (seed 0, needs `cache/` and `processed/`) is `python -m src.demo --dataset ton`. Its kNN and GBDT rows are diagnostics, not part of A-CIDS.
+A short live demo (seed 0, needs `cache/` and `processed/`) is `python -m src.demo --dataset ton --exp M1` (or `--exp M4`); `python -m src.demo --tables` prints the result tables. Its kNN and GBDT rows are diagnostics, not part of A-CIDS.
 
 A quick functional test is `python -m src.pipeline --exp M1 --dataset ton --seeds 0 --smoke`. It uses small samples and runs 2 epochs.
 
@@ -52,13 +53,13 @@ A quick functional test is `python -m src.pipeline --exp M1 --dataset ton --seed
 - **Train/test split.** 80/20 stratified, as in the paper, with 5 seeds (0–4). The split files are saved once and used by M1–M4.
 - **Validation.** 10 % of each training split (stratified) is used only for early stopping and for the threshold statistics. The paper describes no validation set, so this is our choice.
 - **Threshold.** Main results use the paper's rule (Alg. 3): a record is an attack if its FEIF score is ≥ μ + 2σ, with μ and σ computed on the validation scores without labels (`src/paper_threshold.py`). The first version chose the threshold that maximises Macro-F1 on the validation labels; it is kept as a secondary "tuned" result (`main_results_tuned_threshold`). `threshold_sensitivity` also shows μ, σ computed on the test scores and on normal validation rows.
-- **Fitting.** Scalers, TCN, UMAP, VAE and FEIF are fitted on training rows only. UMAP, VAE and FEIF use a sample of 200k rows. FEIF is fitted on the normal training rows. The test set is never used for fitting or thresholds. Test metrics were logged during development, when the normal-only FEIF fit and the v2 hyperplane placement were introduced; validation AUC alone supports v2 (ToN-IoT 0.64 to 0.68, VeReMi unchanged).
+- **Fitting.** Scalers, TCN, UMAP, VAE and FEIF are fitted on training rows only. UMAP, VAE and FEIF use a sample of 200k rows. FEIF is fitted on the normal training rows. The test set is never used for fitting or thresholds. Test metrics were logged during development, when the normal-only FEIF fit and the v2 hyperplane placement were introduced; validation AUC alone supports both (normal-only fit, seed 0: ToN-IoT 0.34 to 0.70, VeReMi 0.54 to 0.62; v2: ToN-IoT 0.64 to 0.68, VeReMi unchanged).
 - **Excluded inputs.** Identifiers, IP addresses, time stamps and labels are never inputs. RoBERTa and FLAN-T5 are frozen. The TCN is self-supervised (next-step prediction).
-- **Supervised probe.** `src/probe.py` and `src/diagnose.py` use labels. They are a diagnostic, reported separately, and are not part of A-CIDS. `diagnose.py` evaluates on validation rows only.
+- **Supervised probe.** `src/probe.py`, `src/diagnose.py` and `src/knn_check.py` use labels (the last one only to select normal rows). They are a diagnostic, reported separately, and are not part of A-CIDS. `diagnose.py` evaluates on validation rows only.
 
 All decisions, deviations from the paper, problems and their fixes are logged in the project notes. Two examples:
 
-- **FEIF hyperplane placement (v2).** The split threshold is drawn within the range of the projections. The first version (v1) stopped the trees at depth ≈4.6. Its results are kept in `results/archive_feif_v1`.
+- **FEIF hyperplane placement (v2).** The split threshold is drawn within the range of the projections. The first version (v1) placed it anywhere in the bounding box. Its results are kept in `results/archive_feif_v1`.
 - **Missing UMAP outputs.** Rows for which UMAP returns no value fall back to the mean of their neighbours. Counts are logged per run.
 
 ## 5. Main results
@@ -73,7 +74,9 @@ Test set, mean over 5 seeds. Full tables are in `results/analysis/tables`. AUC d
 | M3 | 0.555 | 0.219 | 0.007 | 0.096 | 0.651 | 0.573 | 0.438 | 0.064 | 0.048 | 0.576 |
 | M4 | 0.605 | 0.239 | 0.022 | 0.072 | 0.655 | 0.570 | 0.440 | 0.061 | 0.032 | 0.579 |
 
-The μ + 2σ rule flags only 2.5–5.6 % of the records. By Cantelli's inequality it can never flag more than 20 %, so at the paper's attack shares (29.4 % and 24.0 %) its recall is at most 0.68 and 0.83. See the paper, Section V.
+The μ + 2σ rule flags only 2.5–5.6 % of the records. By Cantelli's inequality it can never flag more than 20 %, so at the paper's attack shares (29.4 % and 24.0 %) its recall is at most 0.68 and 0.83; at our shares (36.6 % and 70.4 %) at most 0.55 and 0.28. See the paper, Section V.
+
+Same UMAP output, other detectors (supplementary, `src/knn_check.py`, M1, mean AUC over 5 seeds): FEIF 0.582 / 0.585, IsolationForest 0.727 / 0.544, kNN distance to normal rows 0.992 / 0.802 (ToN-IoT / VeReMi).
 
 ## 6. Code map
 
@@ -89,6 +92,7 @@ The μ + 2σ rule flags only 2.5–5.6 % of the records. By Cantelli's inequalit
 | `src/feif.py` | FEIF (100 trees, depth 10, ε = 0.05) |
 | `src/pipeline.py` | Experiment runner: fusion → UMAP → VAE → FEIF → threshold → metrics |
 | `src/paper_threshold.py` | Paper threshold rule θ = μ + 2σ from the saved scores (plus sensitivity variants) |
-| `src/probe.py`, `src/diagnose.py` | Supplementary analysis |
+| `src/probe.py`, `src/diagnose.py`, `src/knn_check.py` | Supplementary analysis |
+| `src/demo.py` | Live demo and result tables |
 | `src/bundle.py`, `src/analyze.py`, `src/figure_architecture.py` | Tables and figures |
 | `paper/` | IEEE paper source (`main.tex`) and figures |
